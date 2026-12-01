@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{leadmagnet.title}} — {{brand.name}}</title>
+<meta name="description" content="{{leadmagnet.sub}}">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/leadmagnet.css">
+</head>
+<body class="lead-page">
+<main class="lead-sheet">
+  <header class="lead-sheet__head">
+    <p class="kicker">{{brand.name}} · {{brand.suffix}}</p>
+    <h1>{{leadmagnet.title}}</h1>
+    <p class="lead-sheet__sub">{{leadmagnet.sub}}</p>
+  </header>
+
+  <p class="prose">{{leadmagnet.intro}}</p>
+
+  <section class="lead-block">
+    <h2>Вопросы мастеру</h2>
+    <ol class="lead-list lead-list--num">
+      <!--each:leadmagnet.questions-->
+      <li>{{.}}</li>
+      <!--/each-->
+    </ol>
+  </section>
+
+  <section class="lead-block">
+    <h2>{{leadmagnet.redFlagsTitle}}</h2>
+    <ul class="lead-list lead-list--flag">
+      <!--each:leadmagnet.redFlags-->
+      <li>{{.}}</li>
+      <!--/each-->
+    </ul>
+  </section>
+
+  <section class="lead-block">
+    <h2>{{leadmagnet.healingTitle}}</h2>
+    <ul class="lead-heal">
+      <!--each:leadmagnet.healing-->
+      <li><span class="lead-heal__day">{{.0}}</span><span>{{.1}}</span></li>
+      <!--/each-->
+    </ul>
+  </section>
+
+  <footer class="lead-sheet__foot">
+    <p>{{leadmagnet.footerNote}}</p>
+    <p class="lead-sheet__contacts">{{brand.name}} · {{brand.city}} · {{tokens.phone}}</p>
+  </footer>
+</main>
+</body>
+</html>

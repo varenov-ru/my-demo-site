@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /leadmagnet.html
+
+Sitemap: https://{{DOMAIN}}/sitemap.xml

@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.description}}">
+<meta name="theme-color" content="{{meta.themeColor}}">
+<link rel="canonical" href="https://{{meta.domain}}/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{brand.name}} — {{brand.suffix}}">
+<meta property="og:title" content="{{meta.title}}">
+<meta property="og:description" content="{{meta.description}}">
+<meta property="og:url" content="https://{{meta.domain}}/">
+<meta property="og:image" content="https://{{meta.domain}}/{{meta.ogImage}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/corm-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BeautySalon",
+  "name": "{{brand.name}} — {{brand.suffix}}",
+  "description": "{{meta.description}}",
+  "url": "https://{{meta.domain}}/",
+  "telephone": "{{tokens.phone}}",
+  "priceRange": "{{tokens.priceValue}} ₽",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{tokens.address}}",
+    "addressLocality": "{{brand.city}}",
+    "addressCountry": "RU"
+  },
+  "openingHours": "{{tokens.openingHours}}",
+  "makesOffer": {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "{{tokens.serviceName}}",
+      "description": "{{tokens.serviceDescription}}"
+    },
+    "price": "{{tokens.priceValue}}",
+    "priceCurrency": "RUB"
+  }
+}
+</script>
+<!--JSONLD_FAQ-->
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="#top">
+      <span class="brand__mark">{{brand.name}}</span>
+      <span class="brand__suffix">{{brand.suffix}}</span>
+    </a>
+
+    <nav class="site-header__nav" aria-label="Основная навигация">
+      <a href="#services">Услуги</a>
+      <a href="#works">Работы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="icon-btn" href="{{tokens.telegram}}" data-msg="telegram" aria-label="Написать в Telegram" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.9 4.3 18.9 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.6 12.9l-4.5-1.4c-1-.3-1-.9.2-1.4L20.4 3c.8-.3 1.6.2 1.5 1.3z"/></svg>
+      </a>
+      <a class="icon-btn icon-btn--max" href="{{tokens.max}}" data-msg="max" aria-label="Написать в MAX" rel="noopener">
+        <span aria-hidden="true">MAX</span>
+      </a>
+      <button class="btn btn--primary btn--header" type="button" data-quiz-open>{{header.cta}}</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO: полноэкранное фото, текст поверх -->
+  <section class="hero" id="top">
+    <div class="hero__bg">
+      <picture>
+        <source media="(max-width: 899px)" srcset="assets/img/hero-master-mobile.jpg">
+        <img src="assets/img/hero-master.jpg" alt="Айгуль, мастер перманентного макияжа бровей в Казани" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <div class="container">
+        <div class="hero__copy">
+          <p class="kicker">{{heroes.a.kicker}}</p>
+          <h1 class="hero__title">{{heroes.a.h1}} <span class="title-dim">{{heroes.a.h1Dim}}</span></h1>
+          <p class="hero__sub">{{heroes.a.sub}}</p>
+
+          <div class="hero__cta">
+            <button class="btn btn--primary" type="button" data-quiz-open>{{heroes.a.cta1}}</button>
+            <a class="btn btn--outline" href="#works">{{heroes.a.cta2}}</a>
+          </div>
+
+          <p class="hero__risk">
+            <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 3.5 19 6v5.6c0 4-2.9 7.6-7 8.9-4.1-1.3-7-4.9-7-8.9V6l7-2.5Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>
+            {{heroes.a.risk}}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__trust">
+      <div class="container">
+        <ul class="trust" aria-label="Коротко о мастере">
+          <!--each:heroes.a.trust-->
+          <li class="trust__item">
+            <span class="trust__value">{{.value}}</span>
+            <span class="trust__label">{{.label}}</span>
+          </li>
+          <!--/each-->
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <header class="section__head section__head--left">
+        <p class="eyebrow">{{services.eyebrow}}</p>
+        <h2 class="section__title">{{services.title}} <span class="title-dim">{{services.titleDim}}</span></h2>
+        <p class="section__sub">{{services.sub}}</p>
+      </header>
+
+      <div class="services">
+        <!--each:services.items-->
+        <article class="service">
+          <span class="service__num">[ {{.num}} ]</span>
+          <h3 class="service__title">{{.title}}</h3>
+          <p class="service__text">{{.text}}</p>
+          <dl class="service__meta">
+            <div><dt>Срок</dt><dd>{{.time}}</dd></div>
+            <div><dt>Цена</dt><dd>{{.price}}</dd></div>
+          </dl>
+        </article>
+        <!--/each-->
+      </div>
+      <p class="services__note">{{services.note}}</p>
+    </div>
+  </section>
+
+  <!-- APPROACH: sticky-список + текст -->
+  <section class="section section--sand" id="approach">
+    <div class="container">
+      <header class="section__head section__head--left">
+        <p class="eyebrow">{{benefits.eyebrow}}</p>
+        <h2 class="section__title">{{benefits.title}} <span class="title-dim">{{benefits.titleDim}}</span></h2>
+      </header>
+
+      <div class="approach" data-approach>
+        <ol class="approach__list" role="tablist" aria-label="Подход к работе">
+          <!--each:benefits.items-->
+          <li role="presentation">
+            <button class="approach__tab is-active" type="button" role="tab" aria-selected="true" data-approach-tab="{{.num}}">
+              <span class="approach__num">[ {{.num}} ]</span>
+              <span class="approach__label">{{.title}}</span>
+            </button>
+          </li>
+          <!--/each-->
+        </ol>
+        <div class="approach__panels">
+          <!--each:benefits.items-->
+          <div class="approach__panel is-active" role="tabpanel" data-approach-panel="{{.num}}">
+            <p class="approach__text">{{.text}}</p>
+            <p class="approach__proof">{{.proof}}</p>
+          </div>
+          <!--/each-->
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn btn--outline" type="button" data-lead-open>Забрать чек-лист: 12 вопросов мастеру</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="section" id="works">
+    <div class="container">
+      <header class="section__head section__head--left">
+        <p class="eyebrow">{{portfolio.eyebrow}}</p>
+        <h2 class="section__title">{{portfolio.title}} <span class="title-dim">{{portfolio.titleDim}}</span></h2>
+        <p class="section__sub">{{portfolio.sub}}</p>
+      </header>
+
+      <div class="filters" role="group" aria-label="Фильтр работ">
+        <!--each:portfolio.filters-->
+        <button class="filter is-active" type="button" data-filter="{{.}}">{{.}}</button>
+        <!--/each-->
+      </div>
+
+      <div class="gallery" data-gallery>
+        <!--each:portfolio.items-->
+        <figure class="work{{.mod}}" data-cat="{{.cat}}">
+          <img src="assets/img/{{.img}}" alt="{{.alt}}" width="{{.w}}" height="{{.h}}" loading="lazy" decoding="async">
+          <figcaption class="work__caption">
+            <span class="work__title">{{.caption}}</span>
+            <span class="work__meta">{{.meta}}</span>
+          </figcaption>
+        </figure>
+        <!--/each-->
+      </div>
+      <p class="gallery__note">{{portfolio.emptyNote}}</p>
+    </div>
+  </section>
+
+  <!-- SITUATIONS → КЛИЕНТЫ -->
+  <section class="section section--dark" id="situations">
+    <div class="container">
+      <header class="section__head section__head--left">
+        <p class="eyebrow">{{situations.eyebrow}}</p>
+        <h2 class="section__title">{{situations.title}} <span class="title-dim">{{situations.titleDim}}</span></h2>
+        <p class="section__sub">{{situations.sub}}</p>
+      </header>
+
+      <div class="cards cards--4">
+        <!--each:situations.items-->
+        <article class="card card--num">
+          <span class="card__num" aria-hidden="true">{{.num}}</span>
+          <h3 class="card__title">{{.title}}</h3>
+          <p class="card__text">{{.text}}</p>
+          <p class="card__tag">{{.tag}}</p>
+        </article>
+        <!--/each-->
+      </div>
+
+      <div class="cta-row">
+        <button class="btn btn--primary" type="button" data-quiz-open>{{situations.cta}}</button>
+      </div>
+
+      <div class="not-for">
+        <div class="not-for__head">
+          <h3 class="not-for__title">{{situations.notForTitle}}</h3>
+          <p class="not-for__text">{{situations.notForText}}</p>
+        </div>
+        <ul class="not-for__list">
+          <!--each:situations.notFor-->
+          <li>{{.}}</li>
+          <!--/each-->
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT → ЭТАПЫ -->
+  <section class="section" id="visit">
+    <div class="container">
+      <header class="section__head section__head--left">
+        <p class="eyebrow">{{visit.eyebrow}}</p>
+        <h2 class="section__title">{{visit.title}} <span class="title-dim">{{visit.titleDim}}</span></h2>
+        <p class="section__sub">{{visit.sub}}</p>
+      </header>
+
+      <ol class="steps">
+        <!--each:visit.steps-->
+        <li class="step">
+          <span class="step__time">{{.time}}</span>
+          <h3 class="step__title">{{.title}}</h3>
+          <p class="step__text">{{.text}}</p>
+        </li>
+        <!--/each-->
+      </ol>
+
+      <div class="cta-row cta-row--split">
+        <p class="cta-row__note">{{visit.total}}</p>
+        <button class="btn btn--outline" type="button" data-quiz-open>{{visit.cta}}</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASTER → О СЕБЕ -->
+  <section class="section section--sand" id="master">
+    <div class="container master">
+      <div class="master__media">
+        <img class="master__img" src="assets/img/master.jpg" alt="{{master.photoAlt}}" width="600" height="750" loading="lazy" decoding="async">
+      </div>
+      <div class="master__copy">
+        <p class="eyebrow">{{master.eyebrow}}</p>
+        <h2 class="section__title">{{master.title}} <span class="title-dim">{{master.titleDim}}</span></h2>
+        <ul class="master__facts">
+          <!--each:master.facts-->
+          <li><span class="master__value">{{.value}}</span><span class="master__label">{{.label}}</span></li>
+          <!--/each-->
+        </ul>
+        <blockquote class="quote">{{master.quote}}</blockquote>
+        <p class="prose">{{master.text}}</p>
+        <p class="disclaimer">{{master.note}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFETY → ЗАКУЛИСЬЕ -->
+  <section class="section" id="safety">
+    <div class="container">
+      <header class="section__head section__head--left">
+        <p class="eyebrow">{{safety.eyebrow}}</p>
+        <h2 class="section__title">{{safety.title}} <span class="title-dim">{{safety.titleDim}}</span></h2>
+        <p class="section__sub">{{safety.sub}}</p>
+      </header>
+
+      <div class="cards cards--3">
+        <!--each:safety.steps-->
+        <article class="card card--num card--flat">
+          <span class="card__num" aria-hidden="true">{{.num}}</span>
+          <h3 class="card__title">{{.title}}</h3>
+          <p class="card__text">{{.text}}</p>
+        </article>
+        <!--/each-->
+      </div>
+
+      <p class="disclaimer">{{safety.disclaimer}}</p>
+    </div>
+  </section>
+
+  <!-- HEALING → ЧЕСТНО -->
+  <section class="section section--sand" id="healing">
+    <div class="container">
+      <header class="section__head section__head--left">
+        <p class="eyebrow">{{healing.eyebrow}}</p>
+        <h2 class="section__title">{{healing.title}} <span class="title-dim">{{healing.titleDim}}</span></h2>
+        <p class="section__sub">{{healing.sub}}</p>
+      </header>
+
+      <div class="pain">
+        <div class="pain__scale" aria-hidden="true">
+          <span class="pain__dot is-on"></span><span class="pain__dot is-on"></span><span class="pain__dot is-on"></span>
+          <span class="pain__dot"></span><span class="pain__dot"></span><span class="pain__dot"></span>
+          <span class="pain__dot"></span><span class="pain__dot"></span><span class="pain__dot"></span>
+          <span class="pain__dot"></span>
+        </div>
+        <div>
+          <h3 class="pain__title">{{healing.painTitle}}</h3>
+          <p class="pain__text">{{healing.painText}}</p>
+        </div>
+      </div>
+
+      <ol class="timeline">
+        <!--each:healing.timeline-->
+        <li class="timeline__item">
+          <span class="timeline__day">{{.day}}</span>
+          <h3 class="timeline__title">{{.title}}</h3>
+          <p class="timeline__text">{{.text}}</p>
+        </li>
+        <!--/each-->
+      </ol>
+
+      <h3 class="limits__title">{{healing.limitsTitle}}</h3>
+      <ul class="limits">
+        <!--each:healing.limits-->
+        <li class="limits__item"><span class="limits__key">{{.0}}</span><span class="limits__val">{{.1}}</span></li>
+        <!--/each-->
+      </ul>
+      <p class="disclaimer">{{healing.note}}</p>
+    </div>
+  </section>
+
+  <!-- PRICE -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <header class="section__head section__head--left">
+        <p class="eyebrow">{{price.eyebrow}}</p>
+        <h2 class="section__title">{{price.title}} <span class="title-dim">{{price.titleDim}}</span></h2>
+        <p class="section__sub">{{price.sub}}</p>
+      </header>
+
+      <div class="pricing">
+        <div class="pricing__stack">
+          <ul class="stack">
+            <!--each:price.stack-->
+            <li class="stack__item">
+              <svg class="ico ico--check" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m4 12.5 4.5 4.5L20 6.5"/></svg>
+              <span class="stack__title">{{.title}}</span>
+              <span class="stack__text">{{.text}}</span>
+            </li>
+            <!--/each-->
+          </ul>
+          <div class="pricing__total">
+            <span class="pricing__total-label">{{price.totalLabel}}</span>
+            <span class="pricing__total-value">{{price.total}}</span>
+            <span class="pricing__total-note">{{price.totalNote}}</span>
+          </div>
+          <button class="btn btn--primary btn--full" type="button" data-quiz-open>{{price.cta}}</button>
+        </div>
+
+        <aside class="pricing__why">
+          <h3 class="pricing__why-title">{{price.whyTitle}}</h3>
+          <ul class="why">
+            <!--each:price.why-->
+            <li class="why__item">
+              <span class="why__title">{{.title}}</span>
+              <span class="why__text">{{.text}}</span>
+            </li>
+            <!--/each-->
+          </ul>
+          <p class="pricing__note">{{price.note}}</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK A: fear #1 -->
+  <section class="section section--sand" id="block-a">
+    <div class="container">
+      <div class="split">
+        <div class="split__copy">
+          <p class="eyebrow">{{blockA.eyebrow}}</p>
+          <h2 class="section__title">{{blockA.title}} <span class="title-dim">{{blockA.titleDim}}</span></h2>
+          <p class="lead">{{blockA.lead}}</p>
+          <!--each:blockA.paragraphs-->
+          <p class="prose">{{.}}</p>
+          <!--/each-->
+        </div>
+
+        <div class="split__aside">
+          <figure class="proof">
+            <img src="assets/img/{{blockA.proofImg}}" alt="{{blockA.proofAlt}}" width="1600" height="900" loading="lazy" decoding="async">
+            <figcaption>{{blockA.proofCaption}}</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="compare">
+        <h3 class="compare__title">{{blockA.tableTitle}}</h3>
+        <table class="compare__table">
+          <thead>
+            <tr>
+              <th scope="col">{{blockA.tableHead.0}}</th>
+              <th scope="col">{{blockA.tableHead.1}}</th>
+              <th scope="col">{{blockA.tableHead.2}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!--each:blockA.table-->
+            <tr>
+              <th scope="row">{{.0}}</th>
+              <td data-h="{{blockA.tableHead.1}}">{{.1}}</td>
+              <td data-h="{{blockA.tableHead.2}}">{{.2}}</td>
+            </tr>
+            <!--/each-->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="inline-form inline-form--a" id="form-a">
+        <div class="inline-form__copy">
+          <h3 class="inline-form__title">{{blockA.formTitle}}</h3>
+          <p class="inline-form__sub">{{blockA.formSub}}</p>
+        </div>
+        <form class="form" data-form="inline_a" method="post" action="{{analytics.webhook}}" novalidate>
+          <div class="form__row">
+            <div class="field">
+              <label for="a-name">{{forms.nameLabel}}</label>
+              <input id="a-name" name="name" type="text" autocomplete="given-name" placeholder="{{forms.namePlaceholder}}" required>
+            </div>
+            <div class="field">
+              <label for="a-contact">{{forms.contactLabel}}</label>
+              <input id="a-contact" name="contact" type="text" inputmode="text" autocomplete="tel" placeholder="{{forms.contactPlaceholder}}" required>
+            </div>
+          </div>
+          <div class="form__channels" role="radiogroup" aria-label="{{forms.channelLabel}}">
+            <label class="chip"><input type="radio" name="channel" value="telegram" checked><span>Telegram</span></label>
+            <label class="chip"><input type="radio" name="channel" value="max"><span>MAX</span></label>
+            <label class="chip"><input type="radio" name="channel" value="whatsapp"><span>WhatsApp</span></label>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="a-company">Компания</label><input id="a-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+          <label class="consent">
+            <input type="checkbox" name="consent" value="1" required>
+            <span>{{forms.consentPrefix}} <a href="privacy.html" target="_blank" rel="noopener">{{forms.consentLink}}</a> {{forms.consentSuffix}}</span>
+          </label>
+          <button class="btn btn--primary btn--full" type="submit">{{blockA.formCta}}</button>
+          <p class="form__note">{{blockA.formNote}}</p>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK B: math -->
+  <section class="section" id="block-b">
+    <div class="container">
+      <div class="split split--wide">
+        <div class="split__copy">
+          <p class="eyebrow">{{blockB.eyebrow}}</p>
+          <h2 class="section__title">{{blockB.title}} <span class="title-dim">{{blockB.titleDim}}</span></h2>
+          <p class="lead">{{blockB.lead}}</p>
+          <p class="prose">{{blockB.body}}</p>
+          <p class="prose prose--accent">{{blockB.footer}}</p>
+        </div>
+        <div class="split__aside">
+          <ul class="figures">
+            <!--each:blockB.facts-->
+            <li class="figure">
+              <span class="figure__value">{{.value}}</span>
+              <span class="figure__text">{{.text}}</span>
+            </li>
+            <!--/each-->
+          </ul>
+        </div>
+      </div>
+
+      <div class="inline-form inline-form--b" id="form-b">
+        <div class="inline-form__copy">
+          <h3 class="inline-form__title">{{blockB.formTitle}}</h3>
+          <p class="inline-form__sub">{{blockB.formSub}}</p>
+        </div>
+        <form class="form" data-form="inline_b" method="post" action="{{analytics.webhook}}" novalidate>
+          <div class="form__row">
+            <div class="field">
+              <label for="b-name">{{forms.nameLabel}}</label>
+              <input id="b-name" name="name" type="text" autocomplete="given-name" placeholder="{{forms.namePlaceholder}}" required>
+            </div>
+            <div class="field">
+              <label for="b-contact">{{forms.contactLabel}}</label>
+              <input id="b-contact" name="contact" type="text" inputmode="text" autocomplete="tel" placeholder="{{forms.contactPlaceholder}}" required>
+            </div>
+          </div>
+          <div class="form__channels" role="radiogroup" aria-label="{{forms.channelLabel}}">
+            <label class="chip"><input type="radio" name="channel" value="telegram" checked><span>Telegram</span></label>
+            <label class="chip"><input type="radio" name="channel" value="max"><span>MAX</span></label>
+            <label class="chip"><input type="radio" name="channel" value="whatsapp"><span>WhatsApp</span></label>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="b-company">Компания</label><input id="b-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+          <label class="consent">
+            <input type="checkbox" name="consent" value="1" required>
+            <span>{{forms.consentPrefix}} <a href="privacy.html" target="_blank" rel="noopener">{{forms.consentLink}}</a> {{forms.consentSuffix}}</span>
+          </label>
+          <button class="btn btn--primary btn--full" type="submit">{{blockB.formCta}}</button>
+          <p class="form__note">{{blockB.formNote}}</p>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKETCH -->
+  <section class="section section--dark" id="sketch">
+    <div class="container">
+      <header class="section__head section__head--left">
+        <p class="eyebrow">{{sketch.eyebrow}}</p>
+        <h2 class="section__title">{{sketch.title}} <span class="title-dim">{{sketch.titleDim}}</span></h2>
+        <p class="section__sub">{{sketch.sub}}</p>
+      </header>
+
+      <div class="sketch">
+        <!--each:sketch.steps-->
+        <article class="sketch__item">
+          <span class="sketch__num">{{.num}}</span>
+          <h3 class="sketch__title">{{.title}}</h3>
+          <p class="sketch__text">{{.text}}</p>
+        </article>
+        <!--/each-->
+      </div>
+
+      <p class="sketch__promise">{{sketch.promise}}</p>
+      <div class="cta-row">
+        <a class="btn btn--light" href="{{tokens.telegram}}" data-msg="telegram" rel="noopener">{{sketch.cta}}</a>
+        <a class="btn btn--ghost-light" href="{{tokens.max}}" data-msg="max" rel="noopener">Написать в MAX</a>
+      </div>
+      <p class="sketch__note">{{sketch.note}}</p>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <header class="section__head section__head--left">
+        <p class="eyebrow">{{reviews.eyebrow}}</p>
+        <h2 class="section__title">{{reviews.title}} <span class="title-dim">{{reviews.titleDim}}</span></h2>
+      </header>
+      <div class="reviews">
+        <p class="prose">{{reviews.text}}</p>
+        <div class="reviews__cta">
+          <a class="btn btn--outline" href="{{tokens.reviews}}" rel="noopener">{{reviews.cta}}</a>
+          <p class="form__note">{{reviews.note}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="section section--sand" id="booking">
+    <div class="container">
+      <header class="section__head section__head--left">
+        <p class="eyebrow">{{booking.eyebrow}}</p>
+        <h2 class="section__title">{{booking.title}} <span class="title-dim">{{booking.titleDim}}</span></h2>
+        <p class="section__sub">{{booking.sub}}</p>
+      </header>
+
+      <div class="booking">
+        <ol class="booking__steps">
+          <!--each:booking.steps-->
+          <li class="booking__step">
+            <span class="booking__num">{{.num}}</span>
+            <div>
+              <h3 class="booking__title">{{.title}}</h3>
+              <p class="booking__text">{{.text}}</p>
+            </div>
+          </li>
+          <!--/each-->
+        </ol>
+
+        <aside class="contacts">
+          <h3 class="contacts__title">{{booking.contactsTitle}}</h3>
+          <dl class="contacts__list">
+            <!--each:booking.contacts-->
+            <div class="contacts__row">
+              <dt>{{.0}}</dt>
+              <dd>{{.1}}</dd>
+            </div>
+            <!--/each-->
+          </dl>
+          <div class="ph ph--map">
+            <span class="ph__label">Карта</span>
+            <span class="ph__text">{{booking.mapTz}}</span>
+          </div>
+          <div class="contacts__actions">
+            <a class="btn btn--primary" href="{{tokens.telegram}}" data-msg="telegram" rel="noopener">Telegram</a>
+            <a class="btn btn--outline" href="{{tokens.max}}" data-msg="max" rel="noopener">MAX</a>
+            <a class="btn btn--ghost" href="{{tokens.phoneHref}}" data-event="phone_click">{{tokens.phone}}</a>
+          </div>
+          <p class="form__note">{{booking.promise}}</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final" id="booking-final">
+    <div class="container final__inner">
+      <p class="eyebrow eyebrow--light">{{final.eyebrow}}</p>
+      <h2 class="final__title">{{final.title}} <span class="title-dim title-dim--light">{{final.titleDim}}</span></h2>
+      <p class="final__text">{{final.text}}</p>
+      <p class="final__urgency">{{final.urgency}}</p>
+      <div class="hero__cta hero__cta--center">
+        <button class="btn btn--primary" type="button" data-quiz-open>{{final.cta1}}</button>
+        <button class="btn btn--ghost-light" type="button" data-lead-open>{{final.cta2}}</button>
+      </div>
+      <p class="final__risk">{{final.risk}}</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <header class="section__head section__head--left">
+        <p class="eyebrow">{{faq.eyebrow}}</p>
+        <h2 class="section__title">{{faq.title}} <span class="title-dim">{{faq.titleDim}}</span></h2>
+      </header>
+
+      <div class="faq__grid">
+        <aside class="contra">
+          <h3 class="contra__title">{{faq.contraTitle}}</h3>
+          <ul class="contra__list">
+            <!--each:faq.contra-->
+            <li>{{.}}</li>
+            <!--/each-->
+          </ul>
+          <p class="disclaimer">{{faq.contraNote}}</p>
+        </aside>
+
+        <div class="accordion" data-accordion>
+          <!--each:faq.items-->
+          <details class="acc">
+            <summary class="acc__summary">
+              <span>{{.q}}</span>
+              <span class="acc__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="acc__body"><p>{{.a}}</p></div>
+          </details>
+          <!--/each-->
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn btn--primary" type="button" data-quiz-open>Остались вопросы — подберём форму</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__cta">
+    <h2 class="footer__title">Давайте найдём вашу форму</h2>
+    <button class="btn btn--primary" type="button" data-quiz-open>Подобрать форму — 1 минута</button>
+  </div>
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="brand__mark">{{brand.name}}</span>
+      <p>{{footer.brand}}</p>
+      <p class="footer__legal">{{footer.legal}}</p>
+    </div>
+    <nav class="footer__nav" aria-label="Документы">
+      <!--each:footer.links-->
+      <a href="{{.href}}">{{.label}}</a>
+      <!--/each-->
+      <a href="{{tokens.phoneHref}}">{{tokens.phone}}</a>
+      <a href="{{tokens.telegram}}" data-msg="telegram" rel="noopener">Telegram</a>
+      <a href="{{tokens.max}}" data-msg="max" rel="noopener">MAX</a>
+    </nav>
+    <p class="footer__disclaimer">{{footer.disclaimer}}</p>
+    <p class="footer__note">{{footer.note}} {{footer.rights}}</p>
+  </div>
+</footer>
+
+<!-- mobile sticky bar -->
+<div class="sticky-bar" data-sticky-bar hidden>
+  <button class="btn btn--primary" type="button" data-quiz-open>Подобрать форму</button>
+  <button class="btn btn--outline" type="button" data-lead-open aria-label="Чек-лист в мессенджер">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.9 4.3 18.9 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.6 12.9l-4.5-1.4c-1-.3-1-.9.2-1.4L20.4 3c.8-.3 1.6.2 1.5 1.3z"/></svg>
+  </button>
+</div>
+
+<!-- QUIZ -->
+<dialog class="modal" id="quiz-modal" aria-labelledby="quiz-title">
+  <div class="modal__head">
+    <div class="quiz__progress">
+      <span class="quiz__step-label" data-quiz-step-label>Шаг 1 из 6</span>
+      <div class="quiz__bar" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" data-quiz-bar>
+        <span data-quiz-bar-fill style="width:16%"></span>
+      </div>
+    </div>
+    <button class="modal__close" type="button" data-quiz-close aria-label="Закрыть подбор">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <div class="modal__body" data-quiz-body>
+    <p class="modal__eyebrow">Подбор за 1 минуту</p>
+    <h2 class="modal__title" id="quiz-title">{{quiz.title}}</h2>
+    <p class="modal__sub">{{quiz.sub}}</p>
+    <button class="btn btn--primary" type="button" data-quiz-start>{{quiz.startCta}}</button>
+    <p class="form__note">{{forms.hint}}</p>
+  </div>
+
+  <div class="modal__foot">
+    <button class="btn btn--ghost" type="button" data-quiz-back hidden>{{quiz.backCta}}</button>
+  </div>
+</dialog>
+
+<!-- LEAD MAGNET / MESSENGER CHOICE -->
+<dialog class="modal modal--lead" id="lead-modal" aria-labelledby="lead-title">
+  <div class="modal__head">
+    <p class="modal__eyebrow">Чек-лист</p>
+    <button class="modal__close" type="button" data-lead-close aria-label="Закрыть">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal__body">
+    <h2 class="modal__title" id="lead-title">{{leadmagnet.title}}</h2>
+    <p class="modal__sub">{{leadmagnet.sub}}</p>
+    <ul class="lead-points">
+      <li>12 вопросов, которые стоит задать до записи</li>
+      <li>5 красных флагов в портфолио и разговоре</li>
+      <li>Шпаргалка по заживлению по дням</li>
+    </ul>
+    <div class="lead-actions">
+      <a class="btn btn--primary" href="{{tokens.telegram}}" data-msg="telegram" rel="noopener">Получить в Telegram</a>
+      <a class="btn btn--outline" href="{{tokens.max}}" data-msg="max" rel="noopener">Получить в MAX</a>
+    </div>
+    <p class="form__note">Откроется чат с ботом — чек-лист придёт сообщением. Без звонков.</p>
+    <button class="btn btn--ghost btn--full" type="button" data-quiz-open-soft>Лучше подберите форму по фото</button>
+  </div>
+</dialog>
+
+<script type="application/json" id="site-data"><!--SITE_DATA--></script>
+<script src="assets/js/analytics.js" defer></script>
+<script src="assets/js/forms.js" defer></script>
+<script src="assets/js/quiz.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
